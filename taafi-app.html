@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>التعافي من التعلق | رحلة الحياد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F6F4EF;
+      --card: #FFFFFF;
+      --soft: #EFECE6;
+      --primary: #5D7A68;
+      --primary-dark: #476151;
+      --primary-light: #E6EFEA;
+      --accent: #C79A63;
+      --danger: #B85C5C;
+      --danger-light: #F9ECEC;
+      --text: #2C3531;
+      --muted: #6E7A74;
+      --border: #E5E0D8;
+      --shadow: 0 6px 24px rgba(44, 53, 49, 0.06);
+      --nav-shadow: 0 -4px 25px rgba(44, 53, 49, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 92px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Header */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 4px 18px;
+    }
+
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-pill {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border-radius: 22px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #5D7A68 0%, #466050 100%);
+      color: #fff;
+      border: none;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card .quote-label {
+      font-size: 0.78rem;
+      opacity: 0.85;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .hero-card .quote-text {
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.7;
+    }
+
+    .refresh-quote-btn {
+      background: rgba(255,255,255,0.18);
+      border: none;
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    /* Counter Grid */
+    .counter-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+
+    .counter-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .counter-sub {
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .time-boxes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .time-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 8px;
+      text-align: center;
+    }
+
+    .time-val {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+
+    .time-lbl {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    /* Milestones */
+    .milestones-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .milestones {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .milestone {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 4px;
+      text-align: center;
+      opacity: 0.5;
+      transition: all 0.25s ease;
+    }
+
+    .milestone.unlocked {
+      opacity: 1;
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .milestone-icon {
+      font-size: 1.1rem;
+      display: block;
+    }
+
+    .milestone-text {
+      font-size: 0.7rem;
+      font-weight: 700;
+      margin-top: 2px;
+      display: block;
+    }
+
+    /* Buttons */
+    .btn {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s ease, opacity 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .btn-primary:disabled {
+      background: #8DA596;
+      cursor: default;
+    }
+
+    .btn-soft {
+      background: var(--soft);
+      color: var(--text);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    /* Sections */
+    .section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .sec-head {
+      margin-bottom: 14px;
+    }
+
+    .sec-head h2 {
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .sec-head p {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Exercises */
+    .exercise-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .ex-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      gap: 10px;
+    }
+
+    .ex-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ex-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .ex-title {
+      font-weight: 800;
+      font-size: 0.98rem;
+    }
+
+    .ex-tag {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .ex-body {
+      display: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .exercise-item.open .ex-body {
+      display: block;
+    }
+
+    .ex-steps {
+      list-style: none;
+      margin: 10px 0 14px;
+    }
+
+    .ex-steps li {
+      background: var(--bg);
+      padding: 10px 12px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      font-size: 0.87rem;
+    }
+
+    /* 14-Day Plan */
+    .day-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .day-card.done {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+
+    .day-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      border: 2px solid var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      font-weight: 800;
+      color: #fff;
+      background: transparent;
+    }
+
+    .day-card.done .day-check {
+      background: var(--primary);
+    }
+
+    .day-num {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .day-task {
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .day-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Emergency Burn */
+    .burn-box {
+      width: 100%;
+      min-height: 120px;
+      border-radius: 16px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      padding: 14px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text);
+      resize: vertical;
+      margin: 12px 0;
+    }
+
+    .burn-box:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .burning {
+      animation: burnAway 0.9s forwards;
+    }
+
+    @keyframes burnAway {
+      0% { opacity: 1; transform: scale(1); filter: blur(0); }
+      50% { opacity: 0.5; transform: scale(0.97); background: #FFE6D9; }
+      100% { opacity: 0; transform: scale(0.9); filter: blur(6px); }
+    }
+
+    .sos-pill {
+      background: var(--danger-light);
+      color: var(--danger);
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    /* Quiz */
+    .quiz-q {
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .quiz-q:last-of-type {
+      border-bottom: none;
+    }
+
+    .quiz-q p {
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+    }
+
+    .quiz-opts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .q-opt {
+      padding: 9px 6px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .q-opt.selected {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .result-box {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--primary-light);
+      border: 1px solid var(--primary);
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      box-shadow: var(--nav-shadow);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+      z-index: 100;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 14px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn .nav-ico {
+      font-size: 1.2rem;
+    }
+
+    .nav-btn.active {
+      color: var(--primary-dark);
+      background: var(--primary-light);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      background: var(--text);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      z-index: 200;
+      transition: transform 0.3s ease;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<div id="toast" class="toast">تم الحفظ بنجاح</div>
+
+<div class="container">
+  <div class="top-bar">
+    <div class="brand-title">🌿 مساحة التعافي والحياد</div>
+    <div class="badge-pill" id="completedBadge">0 تمرين مكتمل</div>
+  </div>
+
+  <!-- 1. HOME SECTION -->
+  <div id="sec-home" class="section active">
+    <div class="card hero-card">
+      <div class="quote-label">
+        <span>رسالة اليوم لقلبك</span>
+        <button class="refresh-quote-btn" onclick="nextQuote()">تغيير الرسالة ↻</button>
+      </div>
+      <div class="quote-text" id="dailyQuote">
+        أنت مو محتاج تركض ورا أحد عشان يثبت لك قيمتك؛ اللي يبيك يعرف طريقك زين، واللي يبعد قاعد يفسح مكان لراحتك.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="counter-header">
+        <div>
+          <div class="counter-title">عدّاد الصمود (بدون تواصل ولا مراقبة)</div>
+          <div class="counter-sub">كل ساعة تعدي وأنت ماسك نفسك، عقلك قاعد يتنظف</div>
+        </div>
+        <span class="badge-pill">مكملين 💪</span>
+      </div>
+
+      <div class="time-boxes">
+        <div class="time-box">
+          <div class="time-val" id="cnt-days">0</div>
+          <div class="time-lbl">يوم</div>
+        </div>
+        <div class="time-box">
+          <div class="time-val" id="cnt-hours">0</div>
+          <div class="time-lbl">ساعة</div>
+        </div>
+        <div class="time-box">
+          <div class="time-val" id="cnt-mins">0</div>
+          <div class="time-lbl">دقيقة</div>
+        </div>
+      </div>
+
+      <div class="milestones-label">محطات فخرك بنفسك:</div>
+      <div class="milestones">
+        <div class="milestone" id="ms-1">
+          <span class="milestone-icon">🌱</span>
+          <span class="milestone-text">يوم 1</span>
+        </div>
+        <div class="milestone" id="ms-3">
+          <span class="milestone-icon">🌿</span>
+          <span class="milestone-text">3 أيام</span>
+        </div>
+        <div class="milestone" id="ms-7">
+          <span class="milestone-icon">🛡️</span>
+          <span class="milestone-text">أسبوع</span>
+        </div>
+        <div class="milestone" id="ms-14">
+          <span class="milestone-icon">🕊️</span>
+          <span class="milestone-text">أسبوعين</span>
+        </div>
+        <div class="milestone" id="ms-30">
+          <span class="milestone-icon">👑</span>
+          <span class="milestone-text">شهر</span>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" id="checkinBtn" onclick="checkInToday()">
+        ✓ ثبتّ اليوم (لا تواصل ولا ستوكنج)
+      </button>
+      <button class="btn btn-soft" onclick="resetCounter()">
+        ↻ ضعفت؟ نعيد بدون لوم
+      </button>
+    </div>
+
+    <div class="card">
+      <div class="counter-title" style="margin-bottom:6px;">قاعدة الحياد الذهبية</div>
+      <p style="font-size:0.88rem; color:var(--muted);">
+        التعلق مو حب؛ التعلق هو خوف عقلك من الفراغ. لما ترجع تركيزك ليومك وجسمك، الهالة اللي رسمتها حول الشخص تبدأ تتلاشى تلقائياً.
+      </p>
+    </div>
+  </div>
+
+  <!-- 2. NEUTRALITY EXERCISES SECTION -->
+  <div id="sec-neutral" class="section">
+    <div class="sec-head">
+      <h2>تمارين فك التعلق والحياد</h2>
+      <p>طبّق التمرين اللي تحتاجه الحين عشان ترجع لمركزك</p>
+    </div>
+
+    <div class="exercise-item">
+      <div class="ex-top" onclick="toggleEx(this)">
+        <div class="ex-title-wrap">
+          <div class="ex-icon">👁️</div>
+          <div>
+            <div class="ex-title">تمرين المراقب الخارجي</div>
+            <div class="ex-tag">يفصل مشاعرك عن الموقف في دقيقتين</div>
+          </div>
+        </div>
+        <span>⌄</span>
+      </div>
+      <div class="ex-body">
+        تخيل إن الموقف هذا صاير لصديقك المقرّب مو لك، وش راح تنصحه بكل صدق؟
+        <ul class="ex-steps">
+          <li>1. خذ نفس عميق وطلع الزفير ببطء 3 مرات.</li>
+          <li>2. أوصف اللي صار كأنك كاميرا مراقبة تسجل حقائق فقط بدون تحليلات أو أعذار.</li>
+          <li>3. اسأل نفسك: لو شفت شخص غالي عليّ ينتظر هالاهتمام، وش بقول له؟</li>
+        </ul>
+        <button class="btn btn-primary" onclick="markExerciseDone('المراقب الخارجي')">تم تطبيق التمرين ✓</button>
+      </div>
+    </div>
+
+    <div class="exercise-item">
+      <div class="ex-top" onclick="toggleEx(this)">
+        <div class="ex-title-wrap">
+          <div class="ex-icon">🫧</div>
+          <div>
+            <div class="ex-title">تمرين نزع الهالة المثالية</div>
+            <div class="ex-tag">يكسر وهم إن الشخص هذا "ما يتعوض"</div>
+          </div>
+        </div>
+        <span>⌄</span>
+      </div>
+      <div class="ex-body">
+        عقلك وقت التعلق يضخّم الحسنات ويعميك عن العيوب والتجاهل.
+        <ul class="ex-steps">
+          <li>1. اذكر 3 تصرفات حقيقية منه سببت لك قلق أو حيرة أو قلة تقدير.</li>
+          <li>2. تذكر إنك أنت اللي عطيته هالقيمة بمشاعرك، وهو إنسان عادي جداً مليان عيوب.</li>
+          <li>3. قل بصوت مسموع: "أنا كنت متعلق بالصورة اللي رسمتها في راسي، مو بالواقع".</li>
+        </ul>
+        <button class="btn btn-primary" onclick="markExerciseDone('نزع الهالة')">تم تطبيق التمرين ✓</button>
+      </div>
+    </div>
+
+    <div class="exercise-item">
+      <div class="ex-top" onclick="toggleEx(this)">
+        <div class="ex-title-wrap">
+          <div class="ex-icon">🧭</div>
+          <div>
+            <div class="ex-title">قاعدة 5-4-3-2-1 للرجوع للواقع</div>
+            <div class="ex-tag">يوقف دوامة التفكير الزائد فوراً</div>
+          </div>
+        </div>
+        <span>⌄</span>
+      </div>
+      <div class="ex-body">
+        لما يسرح خيالك في ذكريات أو سيناريوهات، اسحب عقلك للغرفة اللي أنت فيها الحين:
+        <ul class="ex-steps">
+          <li>• سمِّ <strong>5 أشياء</strong> تشوفها حولك الحين.</li>
+          <li>• المس <strong>4 أشياء</strong> قريبة منك (ملابسك، الجوال، الطاولة...).</li>
+          <li>• ركز على <strong>3 أصوات</strong> تسمعها في المكان.</li>
+          <li>• لاحظ <strong>رائحتين</strong> أو خذ نفسين عميقين.</li>
+          <li>• اذكر <strong>شيء واحد</strong> ممتن له في يومك بعيداً عن أي شخص.</li>
+        </ul>
+        <button class="btn btn-primary" onclick="markExerciseDone('قاعدة 5-4-3-2-1')">تم تطبيق التمرين ✓</button>
+      </div>
+    </div>
+
+    <div class="exercise-item">
+      <div class="ex-top" onclick="toggleEx(this)">
+        <div class="ex-title-wrap">
+          <div class="ex-icon">⚖️</div>
+          <div>
+            <div class="ex-title">سؤال الحياد الفوري</div>
+            <div class="ex-tag">يحول التوتر لهدوء وتقبّل</div>
+          </div>
+        </div>
+        <span>⌄</span>
+      </div>
+      <div class="ex-body">
+        اسأل نفسك بصدق: <strong>"وش أسوأ شيء بيصير لو ما صار هالشيء اللي أبيه؟"</strong>
+        <ul class="ex-steps">
+          <li>1. الإجابة الحقيقية: حياتي بتكمل، وأنا بخير قبل أعرفه وبكون بخير بعده.</li>
+          <li>2. استبدل جملة "لازم يكلمني" بجملة: "سواء تواصل أو لا، يومي ماشي وأنا مرتاح".</li>
+        </ul>
+        <button class="btn btn-primary" onclick="markExerciseDone('سؤال الحياد')">تم تطبيق التمرين ✓</button>
+      </div>
+    </div>
+
+    <div class="exercise-item">
+      <div class="ex-top" onclick="toggleEx(this)">
+        <div class="ex-title-wrap">
+          <div class="ex-icon">🔋</div>
+          <div>
+            <div class="ex-title">سحب الطاقة وإعادتها لنفسي</div>
+            <div class="ex-tag">يقفل باب الاستنزاف الذهني</div>
+          </div>
+        </div>
+        <span>⌄</span>
+      </div>
+      <div class="ex-body">
+        كل دقيقة تراقب فيها حساباته أو تحلل كلامه، أنت تعطي طاقتك مجاناً.
+        <ul class="ex-steps">
+          <li>1. حط يدك على صدرك وخذ نفس عميق.</li>
+          <li>2. تخيل كل انتباهك وتركيزك يرجع من عنده لداخلك أنت.</li>
+          <li>3. اختر مهمة صغيرة لنفسك الحين (شاور دافي، مشي، ترتيب مكانك، كوب قهوة).</li>
+        </ul>
+        <button class="btn btn-primary" onclick="markExerciseDone('سحب الطاقة')">تم تطبيق التمرين ✓</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. 14-DAY PLAN SECTION -->
+  <div id="sec-plan" class="section">
+    <div class="sec-head">
+      <h2>خطة الـ 14 يوم لفك الارتباط</h2>
+      <p>اضغط على كل يوم تخلصه عشان تتابع تقدمك</p>
+    </div>
+    <div id="planList"></div>
+  </div>
+
+  <!-- 4. EMERGENCY SECTION -->
+  <div id="sec-emergency" class="section">
+    <div class="sec-head">
+      <h2>طوارئ اللحظة الحرجة 🆘</h2>
+      <p>حاس إنك بتضعف وترسل أو تراقب؟ وقف هنا دقيقة</p>
+    </div>
+
+    <div class="card">
+      <div class="sos-pill">
+        ⚠️ تذكّر: الاندفاع مدته 10 دقائق بس! لو مسكت نفسك الحين، بتحمد ربك بكرة إنك ما أرسلت.
+      </div>
+      <p style="font-size:0.86rem; color:var(--muted); margin-bottom:8px;">
+        <strong>بديل التواصل الفوري:</strong><br>
+        1. حط الجوال وضع طيران لمدة 15 دقيقة.<br>
+        2. اشرب كاسة موية باردة الحين.<br>
+        3. اكتب كل اللي بخاطرك في الصندوق تحت واحرقه بدل ما ترسله له!
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="counter-title">🔥 صندوق حرق الرسائل</div>
+      <div class="counter-sub">اكتب كل عتابك أو شوقك هنا، واضغط حرق عشان يختفي للأبد بدون ما ينحفظ</div>
+      <textarea id="burnInput" class="burn-box" placeholder="اكتب كل اللي في قلبك هنا بكل حرية... محد بيشوفه..."></textarea>
+      <button class="btn btn-danger" onclick="burnMessage()">🔥 احرق الرسالة وحرّر نفسي</button>
+    </div>
+  </div>
+
+  <!-- 5. QUIZ SECTION -->
+  <div id="sec-quiz" class="section">
+    <div class="sec-head">
+      <h2>مقياس التعلق والحياد</h2>
+      <p>جاوب بصراحة عشان تعرف وين واصل الحين</p>
+    </div>
+
+    <div class="card" id="quizContainer"></div>
+  </div>
+</div>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" onclick="switchTab('home', this)">
+    <span class="nav-ico">🧭</span>
+    <span>الرئيسية</span>
+  </button>
+  <button class="nav-btn" onclick="switchTab('plan', this)">
+    <span class="nav-ico">📅</span>
+    <span>14 يوم</span>
+  </button>
+  <button class="nav-btn" onclick="switchTab('neutral', this)">
+    <span class="nav-ico">⚖️</span>
+    <span>الحياد</span>
+  </button>
+  <button class="nav-btn" onclick="switchTab('emergency', this)">
+    <span class="nav-ico">🆘</span>
+    <span>الطوارئ</span>
+  </button>
+  <button class="nav-btn" onclick="switchTab('quiz', this)">
+    <span class="nav-ico">📋</span>
+    <span>المقياس</span>
+  </button>
+</nav>
+
+<script>
+  const quotes = [
+    "أنت مو محتاج تركض ورا أحد عشان يثبت لك قيمتك؛ اللي يبيك يعرف طريقك زين، واللي يبعد قاعد يفسح مكان لراحتك.",
+    "الحياد مو برود؛ الحياد هو إنك توصل لمرحلة يكون وجود الشخص إضافة حلوة، وغيابه ما يهز شعرة من توازنك.",
+    "كل مرة تقاوم فيها رغبة المراقبة، أنت قاعد تبني احترامك لنفسك من جديد.",
+    "لا تروي وردة اصطناعية بدموعك ووقتك؛ التفت لحياتك اللي تنتظرك.",
+    "الشخص الصح ما يخليك تشك في مكانتك ولا يخليك تعيش في قلق وانتظار.",
+    "تعلقك فيه كان بسبب طاقتك أنت واهتمامك أنت؛ تقدر تسحب هالطاقة وترجعها لنفسك بأي لحظة."
+  ];
+
+  const planDays = [
+    { day: 1, title: "قرار الإيقاف التام", desc: "وقف أي مبادرة أو مراقبة لحساباته لمدة 24 ساعة فقط." },
+    { day: 2, title: "تنظيف المساحة الرقمية", desc: "اكتم الإشعارات أو أرشف المحادثة عشان ما تستفزك كل شوي." },
+    { day: 3, title: "كسر وهم المثالية", desc: "اكتب في ورقة 5 أشياء كانت تتعبك في هالعلاقة أو التعلق." },
+    { day: 4, title: "العودة للجسم", desc: "امشِ 30 دقيقة بدون جوال وركز على تنفسك وخطواتك." },
+    { day: 5, title: "قاعدة 5-4-3-2-1", desc: "كل ما جاك سرحان فيه، طبق تمرين الحواس الخمس فوراً." },
+    { day: 6, title: "استعادة الاهتمامات", desc: "ارجع لهواية أو فيلم أو كتاب كنت مأجله بسبب انشغال بالك." },
+    { day: 7, title: "أسبوع من القوة!", desc: "كافئ نفسك اليوم بشيء تحبه لأنك كملت 7 أيام صمود." },
+    { day: 8, title: "مراقبة الأفكار", desc: "لاحظ الفكرة بدون ما تتفاعل معها؛ الفكرة مجرد سحابة وتعدي." },
+    { day: 9, title: "توسيع الدائرة", desc: "اجلس مع أهلك أو أصدقائك وشاركهم السوالف بتركيز كامل." },
+    { day: 10, title: "سؤال الحياد", desc: "ذكر نفسك: أنا مكتفي بنفسي، وأي علاقة تجي لحياتي لازم تريحني مو تستنزفني." },
+    { day: 11, title: "ترتيب الأولويات", desc: "حط هدف صغير لشغلك أو دراستك أو صحتك وابدأ فيه اليوم." },
+    { day: 12, title: "فك الارتباط الشرطي", desc: "اسمع أغانيك المفضلة أو روح أماكنك المعتادة واصنع فيها ذكريات جديدة لنفسك." },
+    { day: 13, title: "الامتنان للذات", desc: "اكتب 3 أشياء فخور فيها بنفسك خلال الأسبوعين اللي راحت." },
+    { day: 14, title: "بداية مرحلة الحياد", desc: "مبروك! وصلت لمرحلة أهدأ وأوعى، واستمر على نفس الهدوء." }
+  ];
+
+  const quizQuestions = [
+    "كم مرة تفحص جوالك أو حساباته في اليوم؟",
+    "هل يتعكر مزاجك بالكامل إذا تأخر بالرد أو تجاهلك؟",
+    "هل تحس إن سعادتك مرتبطة بوجوده أو كلامه؟",
+    "هل تبرر له تصرفات تضايقك بس عشان ما تخسره؟",
+    "هل صعب عليك تركز في شغلك أو يومك بسببه؟",
+    "هل تحس بخوف أو ضيقة في صدرك لما تفكر إن العلاقة تنتهي؟",
+    "هل تنازلت عن حدودك أو أشياء تحبها عشان ترضيه؟",
+    "هل تحس إنك ما تقدر تلقى أحد مثله؟"
+  ];
+
+  let state = JSON.parse(localStorage.getItem('taafi_app_state')) || {
+    startTime: Date.now(),
+    lastCheckInDate: null,
+    completedExercises: [],
+    completedDays: [],
+    quoteIdx: 0
+  };
+
+  function saveState() {
+    localStorage.setItem('taafi_app_state', JSON.stringify(state));
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  function switchTab(tabId, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById('sec-' + tabId).classList.add('active');
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function nextQuote() {
+    state.quoteIdx = (state.quoteIdx + 1) % quotes.length;
+    document.getElementById('dailyQuote').textContent = quotes[state.quoteIdx];
+    saveState();
+  }
+
+  function updateCounterUI() {
+    const diff = Math.max(0, Date.now() - state.startTime);
+    const totalMins = Math.floor(diff / 60000);
+    const days = Math.floor(totalMins / (60 * 24));
+    const hours = Math.floor((totalMins % (60 * 24)) / 60);
+    const mins = totalMins % 60;
+
+    document.getElementById('cnt-days').textContent = days;
+    document.getElementById('cnt-hours').textContent = hours;
+    document.getElementById('cnt-mins').textContent = mins;
+
+    [1, 3, 7, 14, 30].forEach(d => {
+      const el = document.getElementById('ms-' + d);
+      if (days >= d) el.classList.add('unlocked');
+      else el.classList.remove('unlocked');
+    });
+
+    const todayStr = new Date().toDateString();
+    const btn = document.getElementById('checkinBtn');
+    if (state.lastCheckInDate === todayStr) {
+      btn.disabled = true;
+      btn.textContent = '✓ تم تثبيت صمودك لليوم بنجاح';
+    } else {
+      btn.disabled = false;
+      btn.textContent = '✓ ثبتّ اليوم (لا تواصل ولا ستوكنج)';
+    }
+
+    document.getElementById('completedBadge').textContent = `${state.completedExercises.length} تمرين مكتمل`;
+  }
+
+  function checkInToday() {
+    const todayStr = new Date().toDateString();
+    if (state.lastCheckInDate === todayStr) return;
+    state.lastCheckInDate = todayStr;
+    // إذا كان العدّاد أقل من 24 ساعة في أول ضغطة نضيف دفعة تشجيعية أو نثبت اليوم
+    if (Date.now() - state.startTime < 3600000) {
+      state.startTime = Date.now() - (24 * 3600000);
+    }
+    saveState();
+    updateCounterUI();
+    showToast('كفو! ثبتّ يومك بكل قوة 🌿');
+  }
+
+  function resetCounter() {
+    if (confirm('لا تلوم نفسك أبداً، كلنا نمر بلحظات ضعف. نبدأ من جديد الحين؟')) {
+      state.startTime = Date.now();
+      state.lastCheckInDate = null;
+      saveState();
+      updateCounterUI();
+      showToast('بداية جديدة أهدأ وأقوى 🤍');
+    }
+  }
+
+  function toggleEx(headerEl) {
+    headerEl.parentElement.classList.toggle('open');
+  }
+
+  function markExerciseDone(name) {
+    if (!state.completedExercises.includes(name)) {
+      state.completedExercises.push(name);
+      saveState();
+      updateCounterUI();
+    }
+    showToast(`عاش! سجّلنا لك تمرين "${name}" ✓`);
+  }
+
+  function renderPlan() {
+    const list = document.getElementById('planList');
+    list.innerHTML = planDays.map(item => {
+      const isDone = state.completedDays.includes(item.day);
+      return `
+        <div class="day-card ${isDone ? 'done' : ''}" onclick="toggleDay(${item.day})">
+          <div class="day-check">${isDone ? '✓' : ''}</div>
+          <div>
+            <div class="day-num">اليوم ${item.day}</div>
+            <div class="day-task">${item.title}</div>
+            <div class="day-desc">${item.desc}</div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function toggleDay(dayNum) {
+    const idx = state.completedDays.indexOf(dayNum);
+    if (idx > -1) state.completedDays.splice(idx, 1);
+    else {
+      state.completedDays.push(dayNum);
+      showToast(`بطل! أنجزت اليوم ${dayNum} 🎉`);
+    }
+    saveState();
+    renderPlan();
+  }
+
+  function burnMessage() {
+    const box = document.getElementById('burnInput');
+    if (!box.value.trim()) {
+      showToast('اكتب اللي بخاطرك أول عشان نحرقه');
+      return;
+    }
+    box.classList.add('burning');
+    setTimeout(() => {
+      box.value = '';
+      box.classList.remove('burning');
+      showToast('انحرقت الرسالة وارتاح قلبك 🔥🤍');
+    }, 900);
+  }
+
+  let answers = {};
+  function renderQuiz() {
+    const container = document.getElementById('quizContainer');
+    let html = quizQuestions.map((q, i) => `
+      <div class="quiz-q">
+        <p>${i + 1}. ${q}</p>
+        <div class="quiz-opts">
+          <button class="q-opt" onclick="selectOpt(${i}, 0, this)">نادراً / لا</button>
+          <button class="q-opt" onclick="selectOpt(${i}, 1, this)">أحياناً</button>
+          <button class="q-opt" onclick="selectOpt(${i}, 2, this)">كثير / دائماً</button>
+        </div>
+      </div>
+    `).join('');
+    html += `
+      <button class="btn btn-primary" onclick="calcQuiz()">اعرض النتيجة والتوجيه</button>
+      <div id="quizResult" class="result-box"></div>
+    `;
+    container.innerHTML = html;
+  }
+
+  function selectOpt(qIdx, val, btn) {
+    answers[qIdx] = val;
+    const siblings = btn.parentElement.querySelectorAll('.q-opt');
+    siblings.forEach(s => s.classList.remove('selected'));
+    btn.classList.add('selected');
+  }
+
+  function calcQuiz() {
+    if (Object.keys(answers).length < quizQuestions.length) {
+      showToast('جاوب على كل الأسئلة الثمانية أول');
+      return;
+    }
+    const score = Object.values(answers).reduce((a, b) => a + b, 0);
+    const res = document.getElementById('quizResult');
+    let title = '', advice = '';
+
+    if (score <= 5) {
+      title = '🌿 مستوى متوازن وقريب من الحياد';
+      advice = 'وضعك مطمئن جداً! عندك وعي كافي يحميك من التعلق المرضي. استمر على تمارين الحياد وحافظ على مساحة راحتك.';
+    } else if (score <= 11) {
+      title = '⚖️ تعلق متوسط يحتاج ضبط';
+      advice = 'في شد وجذب داخلك؛ عقلك عارف الصح بس مشاعرك تسحبك أحياناً. التزم بخطة الـ 14 يوم وطبق تمرين "المراقب الخارجي" وقت الحيرة.';
+    } else {
+      title = '🆘 تعلق مرتفع واستنزاف طاقي';
+      advice = 'أنت قاعد تعطي أكثر بكثير مما تاخذ، وهالشيء متعبك. ابدأ فوراً بعدّاد الصمود، واستخدم قسم "الطوارئ" كل ما حسيت برغبة في التواصل أو المراقبة.';
+    }
+
+    res.style.display = 'block';
+    res.innerHTML = `<div style="font-weight:800; margin-bottom:6px;">${title}</div><div style="font-size:0.88rem;">${advice}</div>`;
+  }
+
+  // Init
+  document.getElementById('dailyQuote').textContent = quotes[state.quoteIdx] || quotes[0];
+  updateCounterUI();
+  renderPlan();
+  renderQuiz();
+  setInterval(updateCounterUI, 30000);
+</script>
+</body>
+</html>
